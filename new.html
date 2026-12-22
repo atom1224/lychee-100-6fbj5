@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>66번·184번 색 반전</title><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>*{box-sizing:border-box}
+body{margin:0;background:#1d1b19;color:#f1ece4;font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif}
+header{position:sticky;top:0;z-index:5;background:#141312;border-bottom:1px solid #3a352f;padding:12px 20px}
+header h1{font-size:18px;margin:0 0 6px}
+header p{margin:0 0 8px;font-size:14px;color:#c9c1b5}
+header a{color:#ffd24a}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#out{flex:1;min-width:0;background:#26231f;border:1px solid #4a443c;color:#fff;font-size:17px;padding:8px 10px;border-radius:6px}
+.bar button{font-size:15px;padding:8px 14px;border-radius:6px;border:1px solid #6b6257;background:#3a352f;color:#fff;cursor:pointer}
+main{padding:8px 20px 60px}
+h2{font-size:17px;margin:26px 0 10px;color:#e8c9a0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.cell{position:relative;display:flex;flex-direction:column;padding:0;background:#c89d74;border:4px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;text-align:left;font:inherit}
+.cell img{width:100%;height:auto;aspect-ratio:600/372;object-fit:contain;display:block;background:#c89d74}
+.no{position:absolute;left:0;top:0;background:#141312;color:#fff;font-weight:700;font-size:20px;padding:3px 10px;border-bottom-right-radius:8px}
+.cap{background:#141312;color:#e9e2d8;font-size:13px;padding:6px 9px;line-height:1.35}
+.cell.on{border-color:#ffd24a;box-shadow:0 0 0 3px #ffd24a66}
+.cell.orig{cursor:default;border-color:#8a8177}.cell.orig .no{background:#8a8177}
+.cell.picked .cap::after{content:" · 1차에서 고름";color:#ffd24a}
+.nav{margin:0 0 8px;font-size:14px}.nav a{color:#ffd24a;margin-right:14px}
+.cell.on .no{background:#ffd24a;color:#141312}
+#dl a{display:inline-block;margin:0 8px 8px 0;padding:9px 14px;border:1px solid #6b6257;border-radius:6px;background:#3a352f;color:#ffd24a;text-decoration:none;font-size:15px}
+@media(max-width:640px){header{padding:8px 12px}header h1{font-size:16px}header p{font-size:12.5px}#out{font-size:15px}
+main{padding:4px 10px 50px}h2{margin:20px 0 8px}.grid{grid-template-columns:repeat(2,1fr);gap:8px}.cell{border-width:3px}
+.no{font-size:17px;padding:2px 8px}.cap{font-size:11.5px;padding:5px 6px}}.grid{grid-template-columns:minmax(0,900px)!important}.cell img{aspect-ratio:1200/586}</style></head><body>
+<header><h1>66번·184번 색 반전 · 3개</h1><p class="nav"><a href="index.html">2차 보기</a><a href="first.html">1차 보기</a></p>
+<p>방향을 보는 러프입니다. 마음에 드는 칸을 누르면 선택(노란 테), 다시 누르면 해제. 다 고르면 '복사'를 눌러 카톡에 붙여 보내 주세요. <a href="#dl">파일로 받기</a> <span style="opacity:.6">(12월 22일 11:22 갱신)</span></p>
+<div class="bar"><input id="out" readonly value="선택: 없음"><button id="copy">복사</button><button id="clear">모두 해제</button></div></header>
+<main><h2>66번 색 반전</h2><div class="grid"><div class="cell orig"><span class="no">원본 66</span><img loading="lazy" src="t/N1.jpg?v=1797906148" alt="원본 66번"><span class="cap">1차에서 고른 원본</span></div><button class="cell" data-no="546"><span class="no">546</span><img loading="lazy" src="t/FA1.jpg?v=1797906148" alt="546번"><span class="cap">그대로 뒤집음 · 먹</span></button></div><h2>184번 색 반전</h2><div class="grid"><div class="cell orig"><span class="no">원본 184</span><img loading="lazy" src="t/AK4.jpg?v=1797906148" alt="원본 184번"><span class="cap">1차에서 고른 원본</span></div><button class="cell" data-no="547"><span class="no">547</span><img loading="lazy" src="t/FB1.jpg?v=1797906148" alt="547번"><span class="cap">그대로 뒤집음 · 먹</span></button><button class="cell" data-no="548"><span class="no">548</span><img loading="lazy" src="t/FB2.jpg?v=1797906148" alt="548번"><span class="cap">뒤집고 지운 자국만 뺌 · 먹</span></button></div><section id="dl"><h2>파일로 받기</h2><p><a href="r3.html" download="리치참숯_탐색.html">HTML 파일</a> <a href="r3.pdf" download="리치참숯_탐색.pdf">PDF</a> <a href="r3_p01.jpg" download="리치참숯_탐색_01.jpg">그림 1</a></p></section></main>
+<script>const KEY='lychee_r3pick';let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const out=document.getElementById('out');
+function draw(){document.querySelectorAll('.cell').forEach(c=>c.classList.toggle('on',st[c.dataset.no]===1));
+const on=Object.keys(st).filter(k=>st[k]===1).map(Number).sort((a,b)=>a-b);
+out.value='선택: '+(on.length?on.join(', '):'없음');try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+document.querySelectorAll('.cell').forEach(c=>c.addEventListener('click',()=>{st[c.dataset.no]=st[c.dataset.no]===1?0:1;draw()}));
+document.getElementById('clear').addEventListener('click',()=>{st={};draw()});
+document.getElementById('copy').addEventListener('click',()=>{out.select();try{navigator.clipboard.writeText(out.value)}catch(e){document.execCommand('copy')}
+const b=document.getElementById('copy');b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1200)});
+draw();</script></body></html>
